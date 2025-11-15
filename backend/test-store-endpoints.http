@@ -1,0 +1,43 @@
+# Test Store Endpoints
+
+# 1. Signup as an owner
+POST http://localhost:4001/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Test Owner",
+  "email": "owner@test.com",
+  "address": "123 Test Street",
+  "password": "password123",
+  "role": "owner"
+}
+
+###
+
+# 2. Login as the owner (use the token from the response above)
+POST http://localhost:4001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "owner@test.com",
+  "password": "password123"
+}
+
+###
+
+# 3. Add a store (replace {{token}} with the token from login response)
+POST http://localhost:4001/api/owner/stores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Store",
+  "email": "store@test.com",
+  "address": "456 Store Avenue"
+}
+
+###
+
+# 4. List stores (replace {{token}} with the token from login response)
+GET http://localhost:4001/api/owner/stores
+Authorization: Bearer {{token}}
